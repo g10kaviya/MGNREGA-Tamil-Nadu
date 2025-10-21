@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGNREGA Job Card Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #28a745, #218838);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            color: #333;
+        }
+
+        h2 {
+            color: #28a745;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .registration-form {
+            text-align: left;
+        }
+
+        .registration-form label {
+            display: block;
+            margin: 8px 0 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .registration-form input, 
+        .registration-form select, 
+        .registration-form textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .button-container button {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(to right, #007bff, #0056b3);
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .button-container button:hover {
+            background: linear-gradient(to right, #0056b3, #004085);
+        }
+
+        #jobCardNumber {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">MGNREGA Tamil Nadu</div>
+
+    <div class="container">
+        <h2>MGNREGA Job Card Registration</h2>
+
+        <div class="registration-form">
+            <form id="jobCardForm">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+
+                <label for="aadhar">Aadhar Number</label>
+                <input type="text" id="aadhar" name="aadhar" required pattern="\d{12}" title="Enter a valid 12-digit Aadhar number">
+
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="3" required></textarea>
+
+                <label for="panchayat">Select Panchayat</label>
+                <select id="panchayat" name="panchayat" required>
+                    <option value="">-- Select --</option>
+                    <option value="Panchayat A">Panchayat A</option>
+                    <option value="Panchayat B">Panchayat B</option>
+                    <option value="Panchayat C">Panchayat C</option>
+                </select>
+
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact" name="contact" required>
+
+                <div class="button-container">
+                    <button type="submit">Register</button>
+                    <button type="button" onclick="window.location.href = 'egov.html';">Back</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="jobCardNumber" style="display: none;">
+            <p>Your Job Card Number: <span id="cardNumber"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('jobCardForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Generate a Job Card Number
+            const jobCardNumber = "JC" + Math.floor(Math.random() * 1000000); // Random Job Card Number
+
+            // Display the Job Card Number
+            document.getElementById('cardNumber').textContent = jobCardNumber;
+            document.getElementById('jobCardNumber').style.display = 'block';
+
+            // Reset the form after submission
+            document.getElementById('jobCardForm').reset();
+        });
+    </script>
+
+</body>
+</html>

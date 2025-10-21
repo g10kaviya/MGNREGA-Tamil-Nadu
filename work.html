@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Work Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 45px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 60px;
+            color: #333;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .work-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .work-list h3 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .work-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .work-list li {
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .apply-form {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .apply-form label {
+            display: block;
+            margin: 8px 0 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .apply-form input, .apply-form select, .apply-form textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .button-container button {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(to right, #28a745, #218838);
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .button-container button:hover {
+            background: linear-gradient(to right, #218838, #1e7e34);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">MGNREGA Tamil Nadu</div>
+
+    <div class="container">
+        <h2>Apply for Work Opportunities</h2>
+
+        <div class="work-list">
+            <h3>Available Work Opportunities</h3>
+            <ul>
+                <li>
+                    <h3>🚣 Road Construction</h3>
+                    <p>📍 Location: Village Panchayat</p>
+                    <p>⏳ Duration: 3 months</p>
+                    <p>💰 Salary: ₹1500/day</p>
+                </li>
+                <li>
+                    <h3>💧 Water Conservation</h3>
+                    <p>📍 Location: Village Panchayat</p>
+                    <p>⏳ Duration: 2 months</p>
+                    <p>💰 Salary: ₹1600/day</p>
+                </li>
+                <li>
+                    <h3>🌲 Forest Cleaning</h3>
+                    <p>📍 Location: Village Panchayat</p>
+                    <p>⏳ Duration: 1 month</p>
+                    <p>💰 Salary: ₹1400/day</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="apply-form">
+            <h3>Apply for Work</h3>
+            <form id="workApplicationForm">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact" name="contact" required>
+
+                <label for="jobCardNumber">Job Card Number</label>
+                <input type="text" id="jobCardNumber" name="jobCardNumber" required>
+
+                <label for="selectedWork">Select Work</label>
+                <select id="selectedWork" name="selectedWork" required>
+                    <option value="Road Construction">🚣 Road Construction</option>
+                    <option value="Water Conservation">💧 Water Conservation</option>
+                    <option value="Forest Cleaning">🌲 Forest Cleaning</option>
+                </select>
+
+                <label for="message">Why do you want to apply?</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <div class="button-container">
+                    <button type="submit">Submit Application</button>
+                    <button type="button" onclick="window.location.href = 'egov.html';">Back to Home</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('workApplicationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            const fullName = document.getElementById('fullName').value;
+            const contact = document.getElementById('contact').value;
+            const jobCardNumber = document.getElementById('jobCardNumber').value;
+            const selectedWork = document.getElementById('selectedWork').value;
+            const message = document.getElementById('message').value;
+
+            if (!fullName || !contact || !jobCardNumber || !selectedWork || !message) {
+                alert("Please fill out all fields.");
+                return;
+            }
+
+            alert(`Your work application has been submitted successfully!\n\nName: ${fullName}\nContact: ${contact}\nJob Card No.: ${jobCardNumber}\nSelected Work: ${selectedWork}`);
+            
+            document.getElementById('workApplicationForm').reset();
+        });
+    </script>
+
+</body>
+</html>

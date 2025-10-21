@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- FontAwesome for icons -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            margin-top: 60px;
+            color: #333;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .resource-list {
+            list-style-type: none;
+            margin-top: 20px;
+            padding: 0;
+        }
+
+        .resource-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resource-item a {
+            text-decoration: none;
+            font-size: 16px;
+            color: #007bff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+            transition: background-color 0.3s ease;
+            width: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .resource-item a:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .resource-item i {
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 50px; /* Increased font size */
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .back-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">MGNREGA Tamil Nadu</div>
+
+    <div class="container">
+        <h2>Access Resources</h2>
+        
+        <ul class="resource-list">
+            <li class="resource-item">
+                <a href="forms/form1.pdf" download>
+                    <i class="fas fa-file-alt"></i> Download Form 1
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="forms/form2.pdf" download>
+                    <i class="fas fa-file-alt"></i> Download Form 2
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="manuals/manual1.pdf" download>
+                    <i class="fas fa-book"></i> Download Manual 1
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="manuals/manual2.pdf" download>
+                    <i class="fas fa-book"></i> Download Manual 2
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="educational_materials/education1.pdf" download>
+                    <i class="fas fa-graduation-cap"></i> Download Educational Material 1
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="educational_materials/education2.pdf" download>
+                    <i class="fas fa-graduation-cap"></i> Download Educational Material 2
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="educational_materials/education3.pdf" download>
+                    <i class="fas fa-graduation-cap"></i> Download Educational Material 3
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="educational_materials/education4.pdf" download>
+                    <i class="fas fa-graduation-cap"></i> Download Educational Material 4
+                </a>
+            </li>
+            <li class="resource-item">
+                <a href="educational_materials/education5.pdf" download>
+                    <i class="fas fa-graduation-cap"></i> Download Educational Material 5
+                </a>
+            </li>
+        </ul>
+
+        <button class="back-btn" onclick="window.location.href='egov.html';">Back to Home</button>
+    </div>
+
+</body>
+</html>

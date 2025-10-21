@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Payments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 55px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 60px;
+            color: #333;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #paymentStatus {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #paymentStatus.green {
+            color: green;
+        }
+
+        #paymentStatus.orange {
+            color: orange;
+        }
+
+        #paymentStatus.red {
+            color: red;
+        }
+
+        .history {
+            margin-top: 30px;
+            display: none;
+            text-align: left;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .history ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .history li {
+            margin: 10px 0;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">MGNREGA Tamil Nadu</div>
+
+    <div class="container">
+        <h2>Payments Page</h2>
+        <input type="text" id="paymentId" placeholder="Enter Payment ID">
+        <button onclick="checkPaymentStatus()">Check Payment Status</button>
+        <p id="paymentStatus">Enter a Payment ID to check status.</p>
+        <br>
+        <button onclick="toggleHistory()">View Transaction History</button>
+        <div class="history" id="transactionHistory">
+            <h3>Transaction History</h3>
+            <ul>
+                <li>Transaction ID: #12345 | Date: 2025-03-15 | Amount: ₹1500 | Status: Paid</li>
+                <li>Transaction ID: #12346 | Date: 2025-03-10 | Amount: ₹1400 | Status: Pending</li>
+                <li>Transaction ID: #12347 | Date: 2025-03-05 | Amount: ₹1600 | Status: Failed</li>
+                <li>Transaction ID: #12348 | Date: 2025-02-25 | Amount: ₹1550 | Status: Processing</li>
+            </ul>
+        </div>
+        <br>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <script>
+        function checkPaymentStatus() {
+            const paymentId = document.getElementById('paymentId').value.trim();
+            if (paymentId === "") {
+                alert("Please enter a valid Payment ID");
+                return;
+            }
+
+            document.getElementById('paymentStatus').innerText = "Checking payment status...";
+
+            setTimeout(() => {
+                const paymentStatuses = ["Paid", "Pending", "Failed", "Processing"];
+                const randomStatus = paymentStatuses[Math.floor(Math.random() * paymentStatuses.length)];
+
+                document.getElementById('paymentStatus').innerText = `Payment Status for ID ${paymentId}: ${randomStatus}`;
+                const statusElement = document.getElementById('paymentStatus');
+
+                if (randomStatus === "Paid") {
+                    statusElement.className = "green";
+                } else if (randomStatus === "Pending" || randomStatus === "Processing") {
+                    statusElement.className = "orange";
+                } else {
+                    statusElement.className = "red";
+                }
+            }, 2000);
+        }
+
+        function toggleHistory() {
+            const historySection = document.getElementById('transactionHistory');
+            if (historySection.style.display === "none" || historySection.style.display === "") {
+                historySection.style.display = "block";
+            } else {
+                historySection.style.display = "none";
+            }
+        }
+
+        function goBack() {
+            window.location.href = "egov.html";
+        }
+    </script>
+
+</body>
+</html>

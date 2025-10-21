@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grievance Redressal System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 45px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            color: #333;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #0056b3, #0086c7);
+        }
+
+        #complaintStatus {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .history {
+            margin-top: 20px;
+            display: none;
+            text-align: left;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .history ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .history li {
+            margin: 10px 0;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">MGNREGA Tamil Nadu</div>
+
+    <div class="container">
+        <h2>Grievance Redressal System</h2>
+        
+        <form id="complaintForm">
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label for="issue">Describe Your Issue</label>
+                <textarea id="issue" name="issue" required></textarea>
+            </div>
+            <button type="submit">File Complaint</button>
+        </form>
+
+        <p id="complaintStatus">Track your complaint status here.</p>
+
+        <br>
+
+        <button onclick="toggleHistory()">Grievance History</button>
+
+        <div class="history" id="transactionHistory">
+            <h3>Grievance History</h3>
+            <ul>
+                <li>Grievance ID: #G12345 | Status: Resolved | Issue: Payment not received</li>
+                <li>Grievance ID: #G12346 | Status: Under Review | Issue: Delay in job allocation</li>
+                <li>Grievance ID: #G12347 | Status: In Progress | Issue: Incorrect work allocation</li>
+                <li>Grievance ID: #G12348 | Status: Pending | Issue: Pending wages</li>
+                <li>Grievance ID: #G12349 | Status: Resolved | Issue: Incorrect details in job card</li>
+            </ul>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='egov.html';">Back to Home</button>
+    </div>
+
+    <script>
+        document.getElementById("complaintForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            document.getElementById("complaintStatus").innerText = "Filing your complaint...";
+
+            setTimeout(() => {
+                // Simulated response (In a real application, an API call would be made here)
+                const complaintStatuses = ["Under Review", "Resolved", "In Progress", "Escalated"];
+                const randomStatus = complaintStatuses[Math.floor(Math.random() * complaintStatuses.length)];
+                
+                // Display Grievance ID
+                const grievanceID = "#G" + Math.floor(Math.random() * 100000); 
+
+                document.getElementById("complaintStatus").innerText = `Grievance ID: ${grievanceID} | Status: ${randomStatus}`;
+                
+                if (randomStatus === "Resolved") {
+                    document.getElementById("complaintStatus").style.color = "green";
+                } else if (randomStatus === "Under Review" || randomStatus === "In Progress") {
+                    document.getElementById("complaintStatus").style.color = "orange";
+                } else {
+                    document.getElementById("complaintStatus").style.color = "red";
+                }
+            }, 2000); // Simulated API delay of 2 seconds
+        });
+
+        function toggleHistory() {
+            const historySection = document.getElementById('transactionHistory');
+            if (historySection.style.display === "none" || historySection.style.display === "") {
+                historySection.style.display = "block";
+            } else {
+                historySection.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
